@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Theme palettes (channels as "R G B") ----
+   Dark is the default (:root). Adding the "light" class to <html> swaps
+   in the light palette. Every Tailwind color token references these vars. */
+:root {
+  --color-bg: 11 13 18; /* #0b0d12 */
+  --color-surface: 20 24 33; /* #141821 */
+  --color-surface-hover: 27 32 41; /* #1b2029 */
+  --color-border: 37 43 55; /* #252b37 */
+  --color-muted: 139 148 167; /* #8b94a7 */
+  --color-text: 230 233 239; /* #e6e9ef */
+  --color-accent: 110 168 254; /* #6ea8fe */
+  --color-accent-hover: 139 186 255; /* #8bbaff */
+  color-scheme: dark;
+}
+
+.light {
+  --color-bg: 255 255 255; /* #ffffff */
+  --color-surface: 245 247 250; /* #f5f7fa */
+  --color-surface-hover: 236 240 245; /* #ecf0f5 */
+  --color-border: 222 226 233; /* #dee2e9 */
+  --color-muted: 91 100 117; /* #5b6475 */
+  --color-text: 17 24 39; /* #111827 */
+  --color-accent: 37 99 235; /* #2563eb */
+  --color-accent-hover: 29 78 216; /* #1d4ed8 */
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Thin, theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-muted));
+}
+
+/* Rendered blog content (markdown-ish) */
+.article-body {
+  line-height: 1.8;
+}
+.article-body h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+.article-body p {
+  margin: 0 0 1.25rem;
+  color: rgb(var(--color-text));
+}
+.article-body code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border));
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}

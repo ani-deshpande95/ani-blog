@@ -1,0 +1,17 @@
+# Caddy config for the production profile.
+#
+# {$DOMAIN} is read from your .env (e.g. DOMAIN=yourblog.com). Caddy will
+# automatically obtain and renew a free Let's Encrypt TLS certificate for it,
+# redirect HTTP -> HTTPS, and forward traffic to the frontend container (which
+# serves the site and proxies /api to the backend).
+#
+# To also serve the www subdomain, change the first line to:
+#   {$DOMAIN}, www.{$DOMAIN} {
+#
+# For a public certificate to be issued, your domain's DNS must point at this
+# server and ports 80/443 must be reachable from the internet.
+
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy frontend:80
+}

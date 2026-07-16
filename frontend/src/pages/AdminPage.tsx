@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import type { Category, Post, Tag } from '../lib/types';
 import TagManager from '../components/TagManager';
+import CategoryManager from '../components/CategoryManager';
 
 const emptyForm = {
   title: '',
@@ -28,12 +29,12 @@ export default function AdminPage() {
   function refresh() {
     api.listPosts({ limit: 50 }).then((r) => setPosts(r.data)).catch(() => {});
     api.listAllTags().then(setTags).catch(() => {});
+    api.listCategories().then(setCategories).catch(() => {});
   }
 
   useEffect(() => {
     if (!user) return;
     refresh();
-    api.listCategories().then(setCategories).catch(() => {});
   }, [user]);
 
   if (authLoading) return null;
@@ -215,7 +216,8 @@ export default function AdminPage() {
         </button>
       </form>
 
-      {/* Tag manager */}
+      {/* Category & tag managers */}
+      <CategoryManager categories={categories} onChange={refresh} />
       <TagManager tags={tags} onChange={refresh} />
 
       {/* Post list */}

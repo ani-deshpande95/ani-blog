@@ -82,6 +82,15 @@ export const api = {
   listCategories(): Promise<Category[]> {
     return request<Category[]>('/categories');
   },
+  createCategory(name: string): Promise<Category> {
+    return request<Category>('/categories', { method: 'POST', body: { name }, auth: true });
+  },
+  updateCategory(id: number, name: string): Promise<Category> {
+    return request<Category>(`/categories/${id}`, { method: 'PUT', body: { name }, auth: true });
+  },
+  deleteCategory(id: number): Promise<void> {
+    return request<void>(`/categories/${id}`, { method: 'DELETE', auth: true });
+  },
 
   // Comments
   listComments(slug: string): Promise<Comment[]> {

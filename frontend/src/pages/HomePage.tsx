@@ -65,9 +65,9 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Writing</h1>
+        <h1 className="text-2xl font-bold">Hey, I'm Ani 👋</h1>
         <p className="mt-1 text-muted">
-          Notes on software QA, data engineering, and space technology.
+          Engineer by day, writer by night - sharing what I learn &amp; think as I go.
         </p>
       </div>
 

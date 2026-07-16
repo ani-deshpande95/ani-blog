@@ -4,6 +4,7 @@ import type {
   Comment,
   Post,
   PostListResponse,
+  Tag,
 } from './types';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
@@ -98,9 +99,26 @@ export const api = {
     return request<AuthResponse>('/auth/login', { method: 'POST', body: { email, password } });
   },
 
+  // Tags
+  listAllTags(): Promise<Tag[]> {
+    return request<Tag[]>('/tags');
+  },
+  createTag(name: string): Promise<Tag> {
+    return request<Tag>('/tags', { method: 'POST', body: { name }, auth: true });
+  },
+  renameTag(id: number, name: string): Promise<Tag> {
+    return request<Tag>(`/tags/${id}`, { method: 'PUT', body: { name }, auth: true });
+  },
+  deleteTag(id: number): Promise<void> {
+    return request<void>(`/tags/${id}`, { method: 'DELETE', auth: true });
+  },
+
   // Admin writes
   createPost(payload: Partial<Post> & { title: string; content: string }): Promise<Post> {
     return request<Post>('/posts', { method: 'POST', body: payload, auth: true });
+  },
+  updatePost(id: string, payload: Partial<Post>): Promise<Post> {
+    return request<Post>(`/posts/${id}`, { method: 'PUT', body: payload, auth: true });
   },
   deletePost(id: string): Promise<void> {
     return request<void>(`/posts/${id}`, { method: 'DELETE', auth: true });

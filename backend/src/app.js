@@ -8,6 +8,7 @@ import authRoutes from './routes/auth.js';
 import postRoutes from './routes/posts.js';
 import categoryRoutes from './routes/categories.js';
 import commentRoutes from './routes/comments.js';
+import tagRoutes from './routes/tags.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/posts', postRoutes);
   app.use('/api/categories', categoryRoutes);
   app.use('/api/comments', commentRoutes);
+  app.use('/api/tags', tagRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

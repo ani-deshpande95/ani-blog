@@ -159,6 +159,21 @@ docker compose exec backend npm run db:create-admin -- "Ani" you@yourblog.com "N
 
 ---
 
+## Applying code & schema updates
+
+When you pull new code that changes the database schema (like the tags feature), rebuild the images and apply the migration — this is safe and does **not** delete your data:
+
+```bash
+cd ~/Ani-blogs-website
+git pull
+docker compose --profile production up -d --build   # rebuild with new code
+docker compose exec backend npm run db:migrate       # apply schema changes (idempotent)
+```
+
+`db:migrate` only runs `CREATE TABLE IF NOT EXISTS` and other additive, idempotent statements, so your posts, users, and comments are untouched. (Never use `db:reset` on production — that wipes and reseeds.)
+
+---
+
 ## Keeping your data safe
 
 Your posts live in the `pgdata` Docker volume on the instance's EBS disk. Two easy protections:

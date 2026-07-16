@@ -122,7 +122,7 @@ async function seed() {
     await client.query('BEGIN');
 
     console.log('Clearing existing content...');
-    await client.query('TRUNCATE comments, posts, categories RESTART IDENTITY CASCADE');
+    await client.query('TRUNCATE comments, posts, categories, tags RESTART IDENTITY CASCADE');
 
     // ---- Admin user ----
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@example.com';
@@ -179,6 +179,14 @@ async function seed() {
       );
     }
     console.log(`✔ ${posts.length} posts seeded (with sample comments).`);
+
+    // Populate the managed tags vocabulary from the seeded posts.
+    await client.query(
+      `INSERT INTO tags (name)
+       SELECT DISTINCT unnest(tags) FROM posts
+       ON CONFLICT (name) DO NOTHING`
+    );
+    console.log('✔ Tags vocabulary populated.');
 
     await client.query('COMMIT');
     console.log('\nSeed complete. ✅');

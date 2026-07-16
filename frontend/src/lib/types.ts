@@ -37,6 +37,12 @@ export interface PostListResponse {
   pagination: Pagination;
 }
 
+export interface Tag {
+  id: number;
+  name: string;
+  count: number;
+}
+
 export interface Comment {
   id: string;
   authorName: string;

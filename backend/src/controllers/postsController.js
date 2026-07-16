@@ -12,6 +12,17 @@ const POST_SELECT = `
   LEFT JOIN users u ON u.id = p.author_id
 `;
 
+/** Ensure any tags used on a post also exist in the managed tags vocabulary. */
+async function syncTags(tags) {
+  if (!Array.isArray(tags) || tags.length === 0) return;
+  await query(
+    `INSERT INTO tags (name)
+     SELECT DISTINCT unnest($1::text[])
+     ON CONFLICT (name) DO NOTHING`,
+    [tags]
+  );
+}
+
 function shapePost(r) {
   return {
     id: r.id,
@@ -146,6 +157,7 @@ export const createPost = asyncHandler(async (req, res) => {
       published !== false,
     ]
   );
+  await syncTags(Array.isArray(tags) ? tags : []);
   const { rows: full } = await query(`${POST_SELECT} WHERE p.id = $1`, [rows[0].id]);
   res.status(201).json(shapePost(full[0]));
 });
@@ -178,6 +190,7 @@ export const updatePost = asyncHandler(async (req, res) => {
       id,
     ]
   );
+  await syncTags(Array.isArray(tags) ? tags : cur.tags);
   const { rows: full } = await query(`${POST_SELECT} WHERE p.id = $1`, [id]);
   res.json(shapePost(full[0]));
 });

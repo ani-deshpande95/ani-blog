@@ -39,6 +39,21 @@ CREATE TABLE IF NOT EXISTS posts (
   updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- ---------- Tags (managed vocabulary) ----------
+-- Posts still store their tags inline as a text[] (posts.tags) for fast
+-- filtering; this table is the editable list the admin manages. The two are
+-- kept in sync by the API and the backfill below.
+CREATE TABLE IF NOT EXISTS tags (
+  id         SERIAL PRIMARY KEY,
+  name       TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Backfill the tags table from any tags already present on posts (idempotent).
+INSERT INTO tags (name)
+SELECT DISTINCT unnest(tags) FROM posts
+ON CONFLICT (name) DO NOTHING;
+
 -- ---------- Comments ----------
 CREATE TABLE IF NOT EXISTS comments (
   id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
